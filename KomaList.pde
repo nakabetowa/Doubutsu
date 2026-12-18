@@ -25,8 +25,12 @@ class KomaList {
   }
 
   void select(int x, int y) {
-    AbstractKoma koma = this.getKomaFromPlaceByTeam(x, y, gs.turn);
-    if (koma != null) koma.kStat.selected=true;
+    AbstractKoma koma = komaList.getSelectedKoma();
+    if(koma==null){
+      komaList.select(x,y);
+    }else{
+      koma.kStat.selected=false;
+    }
   }
 
   AbstractKoma getKomaFromPlaceByTeam(int x, int y, int team) {
