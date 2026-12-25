@@ -10,4 +10,12 @@ class MochigomaArea extends AbstractArea {
       }
     }
   }
+  int getBlankYIndex() {
+  for (int y = posY; y < posY + tate; y++) {
+    if (komaList.getKomaFromPlace(posX, y) == null) {
+      return y;
+    }
+  }
+  return -1;
+}
 }
