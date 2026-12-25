@@ -10,5 +10,10 @@ abstract class AbstractArea {
     this.tate = tate;
   }
   abstract void draw();
+  
+  boolean isInThisArea(int x, int y) {
+  return x >= posX && x < posX + yoko
+      && y >= posY && y < posY + tate;
+}
 
 }
