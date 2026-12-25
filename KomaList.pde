@@ -39,4 +39,12 @@ class KomaList {
    }
    return null;
  }
+ AbstractKoma getKomaFromPlace(int x, int y) {
+  for (AbstractKoma k : komaArray) {
+    if (k.x == x && k.y == y && k.kStat.active) {
+      return k;
+    }
+  }
+  return null;
+}
 }
